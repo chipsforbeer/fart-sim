@@ -2,12 +2,12 @@
 
 A completely unnecessary, completely serious 3D gas-dispersion simulator.
 
-**Live:** https://fart-sim.0xbrew.workers.dev
+**Live:** https://badprompts.pages.dev/flatulab/
 
 ```bash
 npm install
 npm run dev      # local
-npm run deploy   # build + deploy to Cloudflare Workers (static assets)
+npx vite build --base=/flatulab/   # then copy dist/ into badprompts/flatulab/ and deploy badprompts
 ```
 
 ## What's actually being simulated
