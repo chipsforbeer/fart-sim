@@ -2,7 +2,7 @@
 
 A completely unnecessary, completely serious 3D gas-dispersion simulator.
 
-**Live:** https://fart-sim.0xbrew.workers.dev
+**Live:** https://flatulab.0xbrew.workers.dev
 
 ```bash
 npm install

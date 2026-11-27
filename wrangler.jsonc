@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "fart-sim",
+  "name": "flatulab",
   "compatibility_date": "2026-11-01",
   // Static Vite build served as Workers static assets
   "assets": {
