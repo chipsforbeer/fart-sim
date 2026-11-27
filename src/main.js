@@ -172,11 +172,15 @@ function resize() {
   gasMat.uniforms.uScale.value = (h * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360));
 }
 window.addEventListener('resize', resize);
+new ResizeObserver(() => resize()).observe(viewport);
 
 function resetCamera() {
   const env = ENVS[state.envId];
-  camera.position.set(...env.camera.pos);
   controls.target.set(...env.camera.target);
+  // presets are framed for a wide window; back off on narrow/portrait screens
+  const aspect = viewport.clientWidth / Math.max(1, viewport.clientHeight);
+  const back = Math.min(2.2, Math.max(1, 1.35 / aspect));
+  camera.position.set(...env.camera.pos).sub(controls.target).multiplyScalar(back).add(controls.target);
   controls.update();
 }
 
@@ -682,10 +686,22 @@ function release() {
   if (!sim) return;
   hideReport();
   sim.fart(state.culprit, 0.4);
+  if (mobileQuery.matches && document.body.dataset.tab === 'setup') setTab('read');
   playing = true;
   updatePlayBtn();
   audio.unlock();
 }
+
+// ------------------------------------------------------------------ mobile tabs
+const mobileQuery = matchMedia('(max-width: 760px)');
+function setTab(t) {
+  document.body.dataset.tab = t;
+  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+}
+document.querySelectorAll('#tabs button').forEach((b) => (b.onclick = () => setTab(b.dataset.tab)));
+setTab('setup');
+if (matchMedia('(pointer: coarse)').matches)
+  document.getElementById('hint').textContent = '👆 drag to orbit · two fingers to pan & zoom';
 
 // ------------------------------------------------------------------ top bar
 const playBtn = document.getElementById('btn-play');

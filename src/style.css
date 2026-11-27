@@ -104,3 +104,48 @@ button:disabled { opacity: 0.4; cursor: default; }
 #report .foot { font-size: 11px; color: #5b5b5b; margin-top: 10px; }
 #report .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
 #report button { background: #1b1b1b; color: #f8f6ef; border: none; font-family: inherit; }
+
+/* ------------------------------------------------------------------ mobile */
+#tabs { display: none; }
+@media (max-width: 760px) {
+  :root { --stageH: 52dvh; --tabsH: 44px; }
+  html, body { font-size: 14px; }
+  #app { display: block; height: 100dvh; }
+  #stage { position: fixed; top: 0; left: 0; right: 0; height: var(--stageH); z-index: 7; } /* above #tabs so the full-screen report covers everything */
+
+  #topbar { top: 6px; left: 6px; right: 6px; flex-wrap: nowrap; overflow-x: auto; gap: 6px; scrollbar-width: none; padding-bottom: 2px; }
+  #topbar::-webkit-scrollbar { display: none; }
+  #topbar > * { flex: none; }
+  #topbar .spacer { display: none; }
+  #clock { min-width: 0; }
+  #hint { bottom: 6px; left: 6px; font-size: 11px; }
+
+  #tabs { display: flex; position: fixed; top: var(--stageH); left: 0; right: 0; height: var(--tabsH); background: var(--panel); border-block: 1px solid var(--line); z-index: 6; }
+  #tabs button { flex: 1; border: none; border-radius: 0; background: transparent; color: var(--muted); font-size: 14px; border-bottom: 2px solid transparent; }
+  #tabs button.on { color: var(--text); border-bottom-color: var(--accent); background: var(--panel2); }
+
+  #setup, #hud { position: fixed; top: calc(var(--stageH) + var(--tabsH)); bottom: 0; left: 0; right: 0; width: auto; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  #setup { display: none; border-right: none; padding-top: 10px; }
+  #setup .brand { display: none; }
+  #setup .section:first-of-type { border-top: none; }
+  body[data-tab='setup'] #setup { display: block; }
+
+  #hud { display: none; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); overflow-y: auto; pointer-events: auto; background: var(--bg); }
+  body[data-tab='read'] #hud, body[data-tab='log'] #hud { display: flex; }
+  body[data-tab='read'] #hud .card.grow { display: none; }
+  body[data-tab='log'] #hud .card:not(.grow) { display: none; }
+  #hud .card { backdrop-filter: none; }
+  #chart { height: 130px; }
+
+  select, button, .chk { font-size: 14px; }
+  .toggle input { width: 20px; height: 20px; }
+  .plabel .face { font-size: 20px; }
+  .plabel .nm { font-size: 10px; }
+
+  #report { position: fixed; z-index: 30; }
+  #report .sheet { width: 96%; max-height: 92dvh; padding: 18px 16px; }
+  #report .stamp { right: 12px; top: 12px; font-size: 11px; padding: 2px 6px; }
+  #report h2 { font-size: 18px; padding-right: 90px; }
+  #report table { display: block; overflow-x: auto; font-size: 11.5px; }
+  #report .btns { flex-wrap: wrap; }
+}

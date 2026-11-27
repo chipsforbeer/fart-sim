@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>FlatuLab — Computational Flatulence Dynamics</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💨</text></svg>" />
     <link rel="stylesheet" href="/src/style.css" />
@@ -49,6 +49,11 @@
             <div id="log"></div>
           </div>
         </section>
+        <nav id="tabs" aria-label="Panels">
+          <button data-tab="setup">⚙️ Setup</button>
+          <button data-tab="read">👃 Readings</button>
+          <button data-tab="log">📜 Log</button>
+        </nav>
         <div id="hint">🖱️ drag to orbit · right-drag to pan · scroll to zoom</div>
         <div id="report" class="hidden"></div>
       </main>
