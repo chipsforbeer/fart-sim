@@ -2,9 +2,12 @@
 
 A completely unnecessary, completely serious 3D gas-dispersion simulator.
 
+**Live:** https://fart-sim.0xbrew.workers.dev
+
 ```bash
 npm install
-npm run dev
+npm run dev      # local
+npm run deploy   # build + deploy to Cloudflare Workers (static assets)
 ```
 
 ## What's actually being simulated
