@@ -788,4 +788,4 @@ resetCamera();
 requestAnimationFrame(loop);
 
 // debugging handle
-window.__flatulab = { get sim() { return sim; }, state, renderer, scene, camera, labelRenderer, updateGas, updateFlow, newSim, ENVS, renderSetup, defaultToggles };
+window.__flatulab = { get sim() { return sim; }, state, renderer, scene, camera, controls, labels, world, chem, labelRenderer, updateGas, updateFlow, newSim, ENVS, renderSetup, defaultToggles };
